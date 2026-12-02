@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Gestión de Alienígenas del Omnitrix</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #101820;
+            color: white;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .panel {
+            background: #1d2b36;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px 0 12px;
+            width: 95%;
+            border: 1px solid #555;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 4px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #8bc34a;
+            color: #101820;
+        }
+
+        .delete {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .alien {
+            border-bottom: 1px solid #555;
+            padding: 12px 0;
+        }
+
+        #mensaje {
+            margin: 10px 0;
+        }
+
+        #dashboard {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Omnitrix CRUD</h1>
+
+        <section id="login" class="panel">
+            <h2>Iniciar sesión</h2>
+
+            <form id="loginForm">
+                <label>Usuario</label>
+                <input id="usuario" type="text" required>
+
+                <label>Contraseña</label>
+                <input id="password" type="password" required>
+
+                <button type="submit" id="loginButton">Ingresar</button>
+            </form>
+
+            <p id="loginMessage"></p>
+        </section>
+
+        <section id="dashboard">
+            <div class="panel">
+                <h2>Gestión de alienígenas</h2>
+                <button id="logoutButton">Cerrar sesión</button>
+
+                <h3 id="formTitle">Registrar alienígena</h3>
+
+                <form id="alienForm">
+                    <input type="hidden" id="alienId">
+
+                    <label>Nombre</label>
+                    <input id="nombre" type="text"
+                           maxlength="50" required>
+
+                    <label>Poder</label>
+                    <input id="poder" type="text"
+                           maxlength="100" required>
+
+                    <button type="submit" id="saveButton">Guardar</button>
+                    <button type="button" id="cancelButton">
+                        Cancelar
+                    </button>
+                </form>
+
+                <p id="mensaje"></p>
+            </div>
+
+            <div class="panel">
+                <h2>Alienígenas registrados</h2>
+
+                <input id="searchInput"
+                       type="text"
+                       placeholder="Buscar por nombre">
+
+                <button id="searchButton">Buscar</button>
+                <button id="showAllButton">Mostrar todos</button>
+
+                <div id="alienList"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
